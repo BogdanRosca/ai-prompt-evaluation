@@ -38,21 +38,22 @@ raises the priority, and neither does asking for a particular priority.
 
 ## Results
 
-Scores out of 10, from earlier runs on 10 of the 15 tickets:
+Scores out of 10, from one [GitHub Actions run](https://github.com/BogdanRosca/ai-prompt-evaluation/actions/workflows/evaluate-prompt.yml)
+per prompt on 24 December 2026, each on its own 15 generated tickets:
 
-| Prompt | Technique | Code | Model | Average |
-|---|---|---|---|---|
-| v1 | Baseline | 0.0 | 2.2 | 1.10 |
-| v2 | Clear and direct | 2.0 | 4.5 | 3.25 |
-| v3 | Specific | 10.0 | 7.8 | 8.90 |
-| v4 | XML tags | 10.0 | 8.3 | 9.15 |
-| v5 | Examples | 10.0 | 7.4 | 8.70 |
+| Prompt | Technique | Code | Model | Average | Report |
+|---|---|---|---|---|---|
+| v1 | Baseline | 0.0 | 2.4 | 1.20 | [v1](results/v1.html) |
+| v2 | Clear and direct | 2.0 | 5.0 | 3.50 | [v2](results/v2.html) |
+| v3 | Specific | 10.0 | 7.5 | 8.77 | [v3](results/v3.html) |
+| v4 | XML tags | 10.0 | 8.1 | 9.07 | [v4](results/v4.html) |
+| v5 | Examples | 9.6 | 8.0 | 8.80 | [v5](results/v5.html) |
 
 Specific rules brought the biggest gain. The differences between v3, v4 and v5 are within the
 variation between runs.
 
 The [prompt comparison report](results/prompt_comparison.html) has the charts, the changes to each
-prompt and the scores for each ticket. GitHub shows HTML files as code, so open it in a browser
+prompt and the scores by ticket type. GitHub shows HTML files as code, so open it in a browser
 from your local copy.
 
 ## Setup
