@@ -4,38 +4,19 @@ import argparse
 import json
 from pathlib import Path
 from statistics import mean
-from typing import TypedDict
 
 from anthropic.types import MessageParam
 
 from client.client import GRADER_MODEL, ClaudeClient
 from dataset.dataset import DATASET_FILE
-from graders.code_grader import CodeGrade, CodeGrader
-from graders.model_grader import ModelGrade, ModelGrader
+from graders.code_grader import CodeGrader
+from graders.model_grader import ModelGrader
 from prompts import PROMPTS, render
+from reports.html_report import HtmlReport
+from schemas.results import Result, Summary
 from schemas.schema import TestCase
 
 RESULTS_DIR = Path(__file__).parent / "results"
-
-
-class Result(TypedDict):
-    """One ticket's output and grades."""
-
-    test_case: TestCase
-    output: str
-    code_grade: CodeGrade
-    model_grade: ModelGrade
-    score: float
-
-
-class Summary(TypedDict):
-    """Averages over all tickets. Scores are out of 10, accuracies from 0 to 1."""
-
-    code_score: float
-    model_score: float
-    score: float
-    category_accuracy: float
-    priority_accuracy: float
 
 
 class Evaluator:
@@ -96,12 +77,15 @@ class Evaluator:
         }
 
     def _save_report(self, summary: Summary, results: list[Result]) -> None:
-        """Save to results/{version}_{split}.json, replacing any earlier run."""
+        """Save {version}_{split}.json and .html in results/, replacing any earlier run."""
         RESULTS_DIR.mkdir(exist_ok=True)
         report_file = RESULTS_DIR / f"{self.version}_{self.split}.json"
         with open(report_file, "w", encoding="utf-8") as f:
             json.dump({"summary": summary, "results": results}, f, indent=2, ensure_ascii=False)
-        print(f"\nSaved report to {report_file}")
+
+        html_file = report_file.with_suffix(".html")
+        HtmlReport(self.version, self.split, summary, results).save(html_file)
+        print(f"\nSaved {report_file}\nSaved {html_file}")
 
 
 def print_summary(version: str, split: str, summary: Summary) -> None:
