@@ -1,4 +1,5 @@
 """Prompt evolution after applying each technique. Keep old versions so you can compare."""
+from typing import Optional
 
 V1_BASELINE = "Look at this support ticket and tell me what to do: {ticket}"
 
@@ -14,7 +15,7 @@ V4_XML = None
 # TODO v5, examples: v4 plus 2-3 NEW example tickets with ideal outputs.
 V5_EXAMPLES = None
 
-PROMPTS = {
+PROMPTS: dict[str, Optional[str]] = {
     "v1": V1_BASELINE,
     "v2": V2_CLEAR,
     "v3": V3_SPECIFIC,
@@ -23,10 +24,10 @@ PROMPTS = {
 }
 
 
-def render(version, ticket):
+def render(version: str, ticket: str) -> str:
     """Fill in {ticket}. Uses replace, not an f-string or .format(), so you can
     write normal JSON braces in your prompts."""
     template = PROMPTS[version]
     if template is None:
-        raise ValueError("Prompt {} isn't written yet: see prompts.py".format(version))
+        raise ValueError(f"Prompt {version} isn't written yet: see prompts.py")
     return template.replace("{ticket}", ticket)

@@ -1,5 +1,3 @@
-from typing import Any, Optional
-
 from anthropic import Anthropic
 from anthropic.types import MessageParam
 from dotenv import load_dotenv
@@ -13,7 +11,7 @@ GRADER_MODEL = "claude-sonnet-5-6"
 
 
 class ClaudeClient:
-    def __init__(self, model: str = PROMPT_MODEL, max_tokens: int = 3000) -> None:
+    def __init__(self, model: str = PROMPT_MODEL, max_tokens: int = 8000) -> None:
         self.model = model
         self.max_tokens = max_tokens
         self.client = Anthropic()
@@ -26,15 +24,17 @@ class ClaudeClient:
     def add_assistant_message(messages: list[MessageParam], text: str) -> None:
         messages.append({"role": "assistant", "content": text})
 
-    def chat(self, messages: list[MessageParam], temperature: Optional[float] = None) -> str:
-        params: dict[str, Any] = {
-            "model": self.model,
-            "max_tokens": self.max_tokens,
-            "messages": messages,
-        }
+    def chat(self, messages: list[MessageParam]) -> str:
+        """Send the conversation and return Claude's text.
 
-        if temperature:
-            params["temperature"] = temperature
+        Raises an error if the answer is incomplete, so it's never graded as a bad answer.
+        """
+        message = self.client.messages.create(
+            model=self.model,
+            max_tokens=self.max_tokens,
+            messages=messages,
+        )
+        if message.stop_reason != "end_turn":
+            raise RuntimeError(f"{self.model} didn't finish its answer (stop_reason: {message.stop_reason})")
 
-        message = self.client.messages.create(**params)
         return "".join(block.text for block in message.content if block.type == "text")

@@ -1,9 +1,22 @@
-"""The shape of the evaluation results, shared by the runner and the report."""
+"""The shape of the grades and results, shared by the graders, the runner and the report."""
 from typing import TypedDict
 
-from graders.code_grader import CodeGrade
-from graders.model_grader import ModelGrade
 from schemas.schema import TestCase
+
+
+class CodeGrade(TypedDict):
+    score: int
+    valid_json: bool
+    valid_schema: bool
+    category_correct: bool
+    priority_correct: bool
+
+
+class ModelGrade(TypedDict):
+    strengths: list[str]
+    weaknesses: list[str]
+    justification: str
+    score: int
 
 
 class Result(TypedDict):

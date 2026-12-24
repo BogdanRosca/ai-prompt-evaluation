@@ -104,7 +104,7 @@ def main() -> None:
     args = parser.parse_args()
 
     # A stronger model grades, so Haiku isn't marking its own work
-    model_grader = ModelGrader(ClaudeClient(model=GRADER_MODEL, max_tokens=8000))
+    model_grader = ModelGrader(ClaudeClient(model=GRADER_MODEL))
     summary = Evaluator(ClaudeClient(), model_grader, args.version, args.split).run()
     print_summary(args.version, args.split, summary)
 
