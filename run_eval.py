@@ -8,12 +8,12 @@ from typing import TypedDict
 
 from anthropic.types import MessageParam
 
-from client import GRADER_MODEL, ClaudeClient
+from client.client import GRADER_MODEL, ClaudeClient
 from dataset.dataset import DATASET_FILE
 from graders.code_grader import CodeGrade, CodeGrader
 from graders.model_grader import ModelGrade, ModelGrader
 from prompts import PROMPTS, render
-from schema import TestCase
+from schemas.schema import TestCase
 
 RESULTS_DIR = Path(__file__).parent / "results"
 

@@ -6,9 +6,9 @@ from typing import TypedDict
 
 from anthropic.types import MessageParam
 
-from client import ClaudeClient
+from client.client import ClaudeClient
 from graders.code_grader import CodeGrader
-from schema import TestCase
+from schemas.schema import TestCase
 
 PROMPT_FILE = Path(__file__).parent / "grading_prompt.txt"
 

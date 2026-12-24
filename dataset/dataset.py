@@ -5,8 +5,8 @@ from pathlib import Path
 
 from anthropic.types import MessageParam
 
-from client import GRADER_MODEL, ClaudeClient
-from schema import CATEGORIES, PRIORITIES, LabelledTicket, TestCase
+from client.client import GRADER_MODEL, ClaudeClient
+from schemas.schema import CATEGORIES, PRIORITIES, LabelledTicket, TestCase
 
 DATASET_FILE = Path(__file__).parent / "dataset.json"
 PROMPT_FILE = Path(__file__).parent / "tickets_prompt.txt"

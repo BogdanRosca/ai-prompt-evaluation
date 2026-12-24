@@ -11,7 +11,7 @@
 import json
 from typing import Any, Optional, TypedDict
 
-from schema import CATEGORIES, PRIORITIES, TestCase
+from schemas.schema import CATEGORIES, PRIORITIES, TestCase
 
 OUTPUT_KEYS = {"category", "priority", "reply"}
 
