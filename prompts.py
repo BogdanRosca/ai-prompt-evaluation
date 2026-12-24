@@ -3,8 +3,15 @@ from typing import Optional
 
 V1_BASELINE = "Look at this support ticket and tell me what to do: {ticket}"
 
-# TODO v2, clear and direct: start with an action verb; name the task and JSON output.
-V2_CLEAR = None
+# Clear and direct: starts with an action verb, and names the task and the output
+V2_CLEAR = """
+Classify this customer support ticket and write the reply to send to the customer.
+
+Respond with only a JSON object with the keys "category", "priority" and "reply": no explanation
+and no Markdown code fences.
+
+Ticket: {ticket}
+"""
 
 # TODO v3, specific: v2 plus allowed values, priority rules and reply guidelines.
 V3_SPECIFIC = None
