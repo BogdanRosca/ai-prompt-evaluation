@@ -56,7 +56,6 @@ class DatasetGenerator:
     def _to_test_case(number: int, ticket: LabelledTicket) -> TestCase:
         return {
             "id": f"ticket-{number}",
-            "split": "holdout" if number % 3 == 0 else "dev",  # 15 tickets: 10 dev, 5 holdout
             **ticket,
         }
 

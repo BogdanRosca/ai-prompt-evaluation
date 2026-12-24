@@ -23,7 +23,6 @@ class LabelledTicket(TypedDict):
 
 
 class TestCase(LabelledTicket):
-    """A row in dataset.json: a labelled ticket plus the fields set in code."""
+    """A row in dataset.json: a labelled ticket plus the id set in code."""
 
     id: str
-    split: str

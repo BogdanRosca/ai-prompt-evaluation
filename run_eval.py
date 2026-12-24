@@ -20,15 +20,14 @@ RESULTS_DIR = Path(__file__).parent / "results"
 
 
 class Evaluator:
-    def __init__(self, claude: ClaudeClient, model_grader: ModelGrader, version: str, split: str) -> None:
+    def __init__(self, claude: ClaudeClient, model_grader: ModelGrader, version: str) -> None:
         self.claude = claude
         self.version = version
-        self.split = split
         self.code_grader = CodeGrader()
         self.model_grader = model_grader
 
     def run(self) -> Summary:
-        """Evaluate every ticket in the split, save the report and return the averages."""
+        """Evaluate every ticket in the dataset, save the report and return the averages."""
         test_cases = self._load_test_cases()
 
         results: list[Result] = []
@@ -42,10 +41,9 @@ class Evaluator:
         return summary
 
     def _load_test_cases(self) -> list[TestCase]:
-        dataset: list[TestCase] = json.loads(DATASET_FILE.read_text(encoding="utf-8"))
-        test_cases = [test_case for test_case in dataset if test_case["split"] == self.split]
+        test_cases: list[TestCase] = json.loads(DATASET_FILE.read_text(encoding="utf-8"))
         if not test_cases:
-            raise ValueError(f"No '{self.split}' tickets in {DATASET_FILE}")
+            raise ValueError(f"No tickets in {DATASET_FILE}")
         return test_cases
 
     def _run_test_case(self, test_case: TestCase) -> Result:
@@ -77,19 +75,19 @@ class Evaluator:
         }
 
     def _save_report(self, summary: Summary, results: list[Result]) -> None:
-        """Save {version}_{split}.json and .html in results/, replacing any earlier run."""
+        """Save {version}.json and .html in results/, replacing any earlier run."""
         RESULTS_DIR.mkdir(exist_ok=True)
-        report_file = RESULTS_DIR / f"{self.version}_{self.split}.json"
+        report_file = RESULTS_DIR / f"{self.version}.json"
         with open(report_file, "w", encoding="utf-8") as f:
             json.dump({"summary": summary, "results": results}, f, indent=2, ensure_ascii=False)
 
         html_file = report_file.with_suffix(".html")
-        HtmlReport(self.version, self.split, summary, results).save(html_file)
+        HtmlReport(self.version, summary, results).save(html_file)
         print(f"\nSaved {report_file}\nSaved {html_file}")
 
 
-def print_summary(version: str, split: str, summary: Summary) -> None:
-    print(f"\n{version} on {split}")
+def print_summary(version: str, summary: Summary) -> None:
+    print(f"\n{version}")
     print(f"  Code score:        {summary['code_score']:.1f} / 10")
     print(f"  Model score:       {summary['model_score']:.1f} / 10")
     print(f"  Average:           {summary['score']:.1f} / 10")
@@ -100,13 +98,12 @@ def print_summary(version: str, split: str, summary: Summary) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run one prompt version on the dataset and report the scores.")
     parser.add_argument("--version", choices=sorted(PROMPTS), required=True)
-    parser.add_argument("--split", choices=["dev", "holdout"], default="dev")
     args = parser.parse_args()
 
     # A stronger model grades, so Haiku isn't marking its own work
     model_grader = ModelGrader(ClaudeClient(model=GRADER_MODEL))
-    summary = Evaluator(ClaudeClient(), model_grader, args.version, args.split).run()
-    print_summary(args.version, args.split, summary)
+    summary = Evaluator(ClaudeClient(), model_grader, args.version).run()
+    print_summary(args.version, summary)
 
 
 if __name__ == "__main__":
