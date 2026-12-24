@@ -2,31 +2,14 @@
 import json
 import re
 from pathlib import Path
-from typing import TypedDict
 
 from anthropic.types import MessageParam
 
 from client import GRADER_MODEL, ClaudeClient
-from code_grader import CATEGORIES, PRIORITIES
+from schema import CATEGORIES, PRIORITIES, LabelledTicket, TestCase
 
 DATASET_FILE = Path(__file__).parent / "dataset.json"
 PROMPT_FILE = Path(__file__).parent / "tickets_prompt.txt"
-
-
-class LabelledTicket(TypedDict):
-    """What Claude returns for each ticket."""
-
-    ticket: str
-    expected_category: str
-    expected_priority: str
-    reply_criteria: str
-
-
-class TestCase(LabelledTicket):
-    """A row in dataset.json: a labelled ticket plus the fields set in code."""
-
-    id: str
-    split: str
 
 
 class DatasetGenerator:
@@ -85,7 +68,3 @@ class DatasetGenerator:
         with open(self.output_file, "w", encoding="utf-8") as f:
             json.dump(test_cases, f, indent=2, ensure_ascii=False)
         print(f"Saved {len(test_cases)} tickets to {self.output_file}")
-
-
-if __name__ == "__main__":
-    DatasetGenerator(ClaudeClient(model=GRADER_MODEL, max_tokens=10000)).generate()
