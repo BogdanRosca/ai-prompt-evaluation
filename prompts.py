@@ -1,0 +1,32 @@
+"""Prompt evolution after applying each technique. Keep old versions so you can compare."""
+
+V1_BASELINE = "Look at this support ticket and tell me what to do: {ticket}"
+
+# TODO v2, clear and direct: start with an action verb; name the task and JSON output.
+V2_CLEAR = None
+
+# TODO v3, specific: v2 plus allowed values, priority rules and reply guidelines.
+V3_SPECIFIC = None
+
+# TODO v4, XML tags: v3 with the ticket and the rules wrapped in descriptive tags.
+V4_XML = None
+
+# TODO v5, examples: v4 plus 2-3 NEW example tickets with ideal outputs.
+V5_EXAMPLES = None
+
+PROMPTS = {
+    "v1": V1_BASELINE,
+    "v2": V2_CLEAR,
+    "v3": V3_SPECIFIC,
+    "v4": V4_XML,
+    "v5": V5_EXAMPLES,
+}
+
+
+def render(version, ticket):
+    """Fill in {ticket}. Uses replace, not an f-string or .format(), so you can
+    write normal JSON braces in your prompts."""
+    template = PROMPTS[version]
+    if template is None:
+        raise ValueError("Prompt {} isn't written yet: see prompts.py".format(version))
+    return template.replace("{ticket}", ticket)
