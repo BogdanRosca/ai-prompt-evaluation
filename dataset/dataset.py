@@ -4,7 +4,7 @@ from pathlib import Path
 
 from anthropic.types import MessageParam
 
-from client.client import ClaudeClient
+from client.client import GRADER_MODEL, ClaudeClient
 from client.parsing import parse_json_answer
 from schemas.schema import CATEGORIES, PRIORITIES, LabelledTicket, TestCase
 
@@ -63,3 +63,7 @@ class DatasetGenerator:
         with open(self.output_file, "w", encoding="utf-8") as f:
             json.dump(test_cases, f, indent=2, ensure_ascii=False)
         print(f"Saved {len(test_cases)} tickets to {self.output_file}")
+
+
+if __name__ == "__main__":
+    DatasetGenerator(ClaudeClient(model=GRADER_MODEL, max_tokens=10000)).generate()

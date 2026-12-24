@@ -9,6 +9,20 @@ TEMPLATE_FILE = Path(__file__).parent / "report_template.html"
 PASS_SCORE = 7
 
 
+def summary_stats(summary: Summary, results: list[Result]) -> dict[str, str]:
+    """The headline numbers, formatted for display."""
+    passed = sum(result["score"] >= PASS_SCORE for result in results)
+    return {
+        "Test cases": str(len(results)),
+        "Average score": f"{summary['score']:.1f} / 10",
+        f"Pass rate (≥{PASS_SCORE})": f"{passed / len(results):.0%}",
+        "Code score": f"{summary['code_score']:.1f} / 10",
+        "Model score": f"{summary['model_score']:.1f} / 10",
+        "Category accuracy": f"{summary['category_accuracy']:.0%}",
+        "Priority accuracy": f"{summary['priority_accuracy']:.0%}",
+    }
+
+
 class HtmlReport:
     def __init__(self, version: str, summary: Summary, results: list[Result]) -> None:
         self.version = version
@@ -27,19 +41,9 @@ class HtmlReport:
         )
 
     def _render_stats(self) -> str:
-        passed = sum(result["score"] >= PASS_SCORE for result in self.results)
-        stats = {
-            "Test cases": str(len(self.results)),
-            "Average score": f"{self.summary['score']:.1f} / 10",
-            f"Pass rate (≥{PASS_SCORE})": f"{passed / len(self.results):.0%}",
-            "Code score": f"{self.summary['code_score']:.1f} / 10",
-            "Model score": f"{self.summary['model_score']:.1f} / 10",
-            "Category accuracy": f"{self.summary['category_accuracy']:.0%}",
-            "Priority accuracy": f"{self.summary['priority_accuracy']:.0%}",
-        }
         return "".join(
             f'<div class="stat-box"><div>{label}</div><div class="stat-value">{value}</div></div>'
-            for label, value in stats.items()
+            for label, value in summary_stats(self.summary, self.results).items()
         )
 
     def _render_row(self, result: Result) -> str:

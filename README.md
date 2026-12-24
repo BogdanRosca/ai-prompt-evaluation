@@ -74,3 +74,18 @@ This runs one prompt from `prompts.py` on every ticket in `dataset/dataset.json`
 grades each answer twice: `CodeGrader` checks the JSON and labels, and `ModelGrader` scores the
 reply. It saves a JSON file and an HTML report in `results/`, replacing any earlier run of the same
 version. Only the prompt version changes between runs, so the scores can be compared.
+
+To replace `dataset/dataset.json` with newly generated tickets, run `python -m dataset.dataset`.
+
+## Run in GitHub Actions
+
+Add your API key as a repository secret named `ANTHROPIC_API_KEY`. Then go to **Actions > Evaluate
+prompt > Run workflow** and pick a prompt version. The workflow generates new tickets, evaluates the
+prompt on them, and adds a results table and a link to the HTML report to the run summary. You need
+to be signed in to GitHub to open the report.
+
+Each run uses its own tickets, and nobody has reviewed their labels, so small score differences
+between runs don't mean one prompt is better. Nothing is committed back to the repository.
+
+When you add a prompt to `prompts.py`, also add its version to the list in
+`.github/workflows/evaluate-prompt.yml`.

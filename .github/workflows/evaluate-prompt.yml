@@ -1,0 +1,63 @@
+name: Evaluate prompt
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Prompt version
+        type: choice
+        required: true
+        # Keep in sync with PROMPTS in prompts.py: GitHub can't fill this list from code
+        options:
+          - v1
+          - v2
+          - v3
+          - v4
+          - v5
+
+run-name: Evaluate prompt ${{ inputs.version }}
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Generate test data
+        run: python -m dataset.dataset
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Run evaluation
+        run: python run_eval.py --version "$VERSION"
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      # Without a zip archive, the link opens the report as a page in the browser
+      - name: Upload HTML report
+        id: report
+        uses: actions/upload-artifact@v7
+        with:
+          path: results/${{ inputs.version }}.html
+          archive: false
+          overwrite: true
+          if-no-files-found: error
+
+      - name: Add results to the run summary
+        run: python -m reports.markdown_summary --version "$VERSION" --report-url "$REPORT_URL" >> "$GITHUB_STEP_SUMMARY"
+        env:
+          REPORT_URL: ${{ steps.report.outputs.artifact-url }}
