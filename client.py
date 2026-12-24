@@ -1,25 +1,40 @@
-"""Step 1: a thin wrapper around the Claude API."""
+from typing import Any, Optional
+
 from anthropic import Anthropic
+from anthropic.types import MessageParam
 from dotenv import load_dotenv
+
 
 load_dotenv()
 
-PROMPT_MODEL = "claude-haiku-5-5" 
-GRADER_MODEL = "claude-sonnet-5-6" 
+
+PROMPT_MODEL = "claude-haiku-5-5"
+GRADER_MODEL = "claude-sonnet-5-6"
 
 
-client = Anthropic() 
+class ClaudeClient:
+    def __init__(self, model: str = PROMPT_MODEL, max_tokens: int = 3000) -> None:
+        self.model = model
+        self.max_tokens = max_tokens
+        self.client = Anthropic()
 
-if __name__ == "__main__":
-   message = client.messages.create(
-      model=PROMPT_MODEL,
-      max_tokens=1000,
-      messages=[
-         {"role": "user", "content": "Explain Python list comprehensions in two sentences."}
-      ],
-   )
+    @staticmethod
+    def add_user_message(messages: list[MessageParam], text: str) -> None:
+        messages.append({"role": "user", "content": text})
 
-   text = "".join(block.text for block in message.content if block.type == "text")
-   print(text)
+    @staticmethod
+    def add_assistant_message(messages: list[MessageParam], text: str) -> None:
+        messages.append({"role": "assistant", "content": text})
 
+    def chat(self, messages: list[MessageParam], temperature: Optional[float] = None) -> str:
+        params: dict[str, Any] = {
+            "model": self.model,
+            "max_tokens": self.max_tokens,
+            "messages": messages,
+        }
 
+        if temperature:
+            params["temperature"] = temperature
+
+        message = self.client.messages.create(**params)
+        return "".join(block.text for block in message.content if block.type == "text")
