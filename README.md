@@ -36,6 +36,25 @@ The dataset is labelled with these rules, so the triage prompt needs them too.
 Two issues in one ticket: label the higher-priority one. An angry tone alone never
 raises the priority, and neither does asking for a particular priority.
 
+## Results
+
+Scores out of 10 on the 10 `dev` tickets:
+
+| Prompt | Technique | Code | Model | Average |
+|---|---|---|---|---|
+| v1 | Baseline | 0.0 | 2.2 | 1.10 |
+| v2 | Clear and direct | 2.0 | 4.5 | 3.25 |
+| v3 | Specific | 10.0 | 7.8 | 8.90 |
+| v4 | XML tags | 10.0 | 8.3 | 9.15 |
+| v5 | Examples | 10.0 | 7.4 | 8.70 |
+
+Specific rules brought the biggest gain. The differences between v3, v4 and v5 are within the
+variation between runs.
+
+The [prompt comparison report](results/prompt_comparison.html) has the charts, the changes to each
+prompt and the scores for each ticket. GitHub shows HTML files as code, so open it in a browser
+from your local copy.
+
 ## Setup
 
 ```sh
