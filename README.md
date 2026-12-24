@@ -3,8 +3,8 @@ Prompt evaluation and prompt engineering techniques put to practice
 
 ## The exercise
 
-Build a prompt that triages support tickets for **Nimbus**, a fictional project
-management SaaS. Measure a weak first version, then improve it one technique at a time.
+Build a prompt that triages support tickets for a fictional project management
+SaaS. Measure a weak first version, then improve it one technique at a time.
 
 ```json
 {"category": "billing", "priority": "high", "reply": "Hi Dana, ..."}
@@ -21,14 +21,14 @@ The dataset is labelled with these rules, so the triage prompt needs them too.
 | Category | When |
 |---|---|
 | `billing` | Charges, invoices, refunds, plan changes, prices |
-| `technical` | Something in Nimbus is broken, slow or missing |
+| `technical` | Something in the product is broken, slow or missing |
 | `account` | Login, passwords, user access, permissions |
-| `feature_request` | Asks for something Nimbus does not do |
+| `feature_request` | Asks for something the product does not do |
 | `other` | Anything else, including general questions and tickets too vague to sort |
 
 | Priority | When |
 |---|---|
-| `urgent` | Nimbus is down for a whole team, data is lost, or there is a security issue |
+| `urgent` | The product is down for a whole team, data is lost, or there is a security issue |
 | `high` | A customer can't do their work and has no workaround, or was charged incorrectly |
 | `normal` | A problem that has a workaround or doesn't stop the customer from working |
 | `low` | A question or an idea |

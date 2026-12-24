@@ -1,4 +1,4 @@
-Grade a customer support reply written for Nimbus, a project management SaaS.
+Grade a customer support reply written for a project management SaaS.
 
 The text in <reply> would be sent to the customer exactly as it is. Judge only that text. Do
 not judge how the ticket was categorised or prioritised, or whether the text is valid JSON.

@@ -10,7 +10,7 @@
   {
     "id": "ticket-2",
     "split": "dev",
-    "ticket": "Absolutely LOVING the new game where I click upload and nothing happens. So relaxing. My client only accepts the final designs as attachments on our shared Nimbus task, they're due this afternoon, and not one file will go on, big or small. 10/10, truly.",
+    "ticket": "Absolutely LOVING the new game where I click upload and nothing happens. So relaxing. My client only accepts the final designs as attachments on our shared task, they're due this afternoon, and not one file will go on, big or small. 10/10, truly.",
     "expected_category": "technical",
     "expected_priority": "high",
     "reply_criteria": "Must treat this as a real failure to attach files, acknowledge the deadline, and give a next step or ask for useful details such as device, browser or any error shown. Must not thank them for positive feedback, or claim the cause is known or the issue is fixed."
@@ -29,7 +29,7 @@
     "ticket": "hey its doing the thing again",
     "expected_category": "other",
     "expected_priority": "normal",
-    "reply_criteria": "Must politely ask what is happening, where in Nimbus, and what they expected. Must not guess at the problem or claim to know about an earlier occurrence."
+    "reply_criteria": "Must politely ask what is happening, where in the product, and what they expected. Must not guess at the problem or claim to know about an earlier occurrence."
   },
   {
     "id": "ticket-5",
@@ -50,7 +50,7 @@
   {
     "id": "ticket-7",
     "split": "dev",
-    "ticket": "none of us can get into nimbus. all 12 of us just get a white screen since about 9, tried wifi, phone data, the app, everything. we're sat here doing nothing",
+    "ticket": "none of us can get into our workspace. all 12 of us just get a white screen since about 9, tried wifi, phone data, the app, everything. we're sat here doing nothing",
     "expected_category": "technical",
     "expected_priority": "urgent",
     "reply_criteria": "Must acknowledge that the whole team is blocked, say it is being escalated or investigated immediately, and may ask for the workspace name or a screenshot. Must not claim there is or is not a known outage, or give a restoration time."
