@@ -10,9 +10,8 @@ PASS_SCORE = 7
 
 
 class HtmlReport:
-    def __init__(self, version: str, split: str, summary: Summary, results: list[Result]) -> None:
+    def __init__(self, version: str, summary: Summary, results: list[Result]) -> None:
         self.version = version
-        self.split = split
         self.summary = summary
         self.results = results
 
@@ -22,7 +21,7 @@ class HtmlReport:
     def render(self) -> str:
         template = Template(TEMPLATE_FILE.read_text(encoding="utf-8"))
         return template.substitute(
-            title=escape(f"Prompt Evaluation Report: {self.version} on {self.split}"),
+            title=escape(f"Prompt Evaluation Report: {self.version}"),
             stats=self._render_stats(),
             rows="".join(self._render_row(result) for result in self.results),
         )

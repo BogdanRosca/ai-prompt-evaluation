@@ -38,7 +38,7 @@ raises the priority, and neither does asking for a particular priority.
 
 ## Results
 
-Scores out of 10 on the 10 `dev` tickets:
+Scores out of 10, from earlier runs on 10 of the 15 tickets:
 
 | Prompt | Technique | Code | Model | Average |
 |---|---|---|---|---|
@@ -67,12 +67,10 @@ cp client/.env.example client/.env   # then add your API key
 ## Run an evaluation
 
 ```sh
-python run_eval.py --version v1 --split dev
+python run_eval.py --version v1
 ```
 
-This runs one prompt from `prompts.py` on the tickets in the chosen split, then grades each
-answer twice: `CodeGrader` checks the JSON and labels, and `ModelGrader` scores the reply. It
-saves a JSON file and an HTML report in `results/`, replacing any earlier run of the same version
-and split.
-
-Use `dev` while improving a prompt, and `holdout` only for the final check.
+This runs one prompt from `prompts.py` on every ticket in `dataset/dataset.json`, then
+grades each answer twice: `CodeGrader` checks the JSON and labels, and `ModelGrader` scores the
+reply. It saves a JSON file and an HTML report in `results/`, replacing any earlier run of the same
+version. Only the prompt version changes between runs, so the scores can be compared.
