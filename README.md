@@ -16,17 +16,25 @@ Build a fully automated prompt evaluation pipeline, that includes test data gene
 
 ### Labelling guide
 
-Categories: `billing`, `technical`, `account`, `feature_request`, `other`
+The dataset is labelled with these rules, so the triage prompt needs them too.
+
+| Category | When |
+|---|---|
+| `billing` | Charges, invoices, refunds, plan changes, prices |
+| `technical` | Something in Nimbus is broken, slow or missing |
+| `account` | Login, passwords, user access, permissions |
+| `feature_request` | Asks for something Nimbus does not do |
+| `other` | Anything else, including general questions and tickets too vague to sort |
 
 | Priority | When |
 |---|---|
-| `urgent` | Outage, data loss or security issue |
-| `high` | A customer can't do their work, or was charged incorrectly |
-| `normal` | A problem with a workaround |
+| `urgent` | Nimbus is down for a whole team, data is lost, or there is a security issue |
+| `high` | A customer can't do their work and has no workaround, or was charged incorrectly |
+| `normal` | A problem that has a workaround or doesn't stop the customer from working |
 | `low` | A question or an idea |
 
 Two issues in one ticket: label the higher-priority one. An angry tone alone never
-raises the priority.
+raises the priority, and neither does asking for a particular priority.
 
 ## Setup
 
@@ -36,3 +44,16 @@ source .venv/bin/activate
 pip install -r requirements.txt
 cp client/.env.example client/.env   # then add your API key
 ```
+
+## Run an evaluation
+
+```sh
+python run_eval.py --version v1 --split dev
+```
+
+This runs one prompt from `prompts.py` on the tickets in the chosen split, then grades each
+answer twice: `CodeGrader` checks the JSON and labels, and `ModelGrader` scores the reply. It
+saves a JSON file and an HTML report in `results/`, replacing any earlier run of the same version
+and split.
+
+Use `dev` while improving a prompt, and `holdout` only for the final check.

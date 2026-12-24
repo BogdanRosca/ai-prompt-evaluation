@@ -1,4 +1,4 @@
-"""Checks on the output format, schema and lables.
+"""Checks on the output format, schema and labels.
 
 | Check                                           | Points |
 |-------------------------------------------------|--------|
@@ -9,19 +9,10 @@
 
 """
 import json
-from typing import Any, Optional, TypedDict
+from typing import Any, Optional
 
-from schemas.schema import CATEGORIES, PRIORITIES, TestCase
-
-OUTPUT_KEYS = {"category", "priority", "reply"}
-
-
-class CodeGrade(TypedDict):
-    score: int
-    valid_json: bool
-    valid_schema: bool
-    category_correct: bool
-    priority_correct: bool
+from schemas.results import CodeGrade
+from schemas.schema import CATEGORIES, PRIORITIES, TestCase, TriageOutput
 
 
 class CodeGrader:
@@ -74,7 +65,7 @@ class CodeGrader:
     def _has_valid_schema(data: dict[str, Any]) -> bool:
         """Return True if data has exactly the expected keys and allowed values."""
         return (
-            set(data) == OUTPUT_KEYS
+            set(data) == set(TriageOutput.__annotations__)
             and data["category"] in CATEGORIES
             and data["priority"] in PRIORITIES
             and isinstance(data["reply"], str)

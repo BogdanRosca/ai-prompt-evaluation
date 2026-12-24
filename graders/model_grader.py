@@ -1,23 +1,15 @@
 """Uses LLM to grade the quality of the reply."""
-import json
-import re
 from pathlib import Path
-from typing import TypedDict
 
 from anthropic.types import MessageParam
 
 from client.client import ClaudeClient
+from client.parsing import parse_json_answer
 from graders.code_grader import CodeGrader
+from schemas.results import ModelGrade
 from schemas.schema import TestCase
 
 PROMPT_FILE = Path(__file__).parent / "grading_prompt.txt"
-
-
-class ModelGrade(TypedDict):
-    strengths: list[str]
-    weaknesses: list[str]
-    justification: str
-    score: int
 
 
 class ModelGrader:
@@ -34,9 +26,8 @@ class ModelGrader:
     def _get_reply(output: str) -> str:
         """Return the reply field, or the whole output if there isn't one (as with v1)."""
         data = CodeGrader.parse_output(output)
-        if data is not None and isinstance(data.get("reply"), str):
-            return data["reply"]
-        return output
+        reply = data.get("reply") if data is not None else None
+        return reply if isinstance(reply, str) else output
 
     def _build_prompt(self, test_case: TestCase, output: str) -> str:
         template = PROMPT_FILE.read_text(encoding="utf-8")
@@ -50,11 +41,7 @@ class ModelGrader:
     @staticmethod
     def _parse(answer: str) -> ModelGrade:
         """Turn Claude's answer into a grade, and check its keys and score."""
-        match = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", answer.strip(), re.DOTALL)
-        if match:
-            answer = match.group(1)
-
-        grade = json.loads(answer)
+        grade = parse_json_answer(answer)
         if not isinstance(grade, dict) or set(grade) != set(ModelGrade.__annotations__):
             raise ValueError(f"The grade doesn't have the expected keys: {answer}")
         # type() rather than isinstance(), because True counts as an int

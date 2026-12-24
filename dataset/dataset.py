@@ -1,11 +1,11 @@
-"""Step 2: generate labelled tickets. Review the labels before you use them."""
+"""Generates the labelled tickets. Review the labels before you use them."""
 import json
-import re
 from pathlib import Path
 
 from anthropic.types import MessageParam
 
-from client.client import GRADER_MODEL, ClaudeClient
+from client.client import ClaudeClient
+from client.parsing import parse_json_answer
 from schemas.schema import CATEGORIES, PRIORITIES, LabelledTicket, TestCase
 
 DATASET_FILE = Path(__file__).parent / "dataset.json"
@@ -38,11 +38,7 @@ class DatasetGenerator:
     @staticmethod
     def _parse(answer: str) -> list[LabelledTicket]:
         """Turn Claude's answer into labelled tickets, and check the labels are allowed."""
-        match = re.fullmatch(r"```(?:json)?\s*(.*?)\s*```", answer.strip(), re.DOTALL)
-        if match:
-            answer = match.group(1)
-
-        tickets = json.loads(answer)
+        tickets = parse_json_answer(answer)
         if not isinstance(tickets, list):
             raise ValueError("Expected a JSON array")
 

@@ -3,9 +3,7 @@ from html import escape
 from pathlib import Path
 from string import Template
 
-from graders.code_grader import CodeGrade
-from graders.model_grader import ModelGrade
-from schemas.results import Result, Summary
+from schemas.results import CodeGrade, ModelGrade, Result, Summary
 
 TEMPLATE_FILE = Path(__file__).parent / "report_template.html"
 PASS_SCORE = 7

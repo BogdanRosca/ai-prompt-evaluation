@@ -1,8 +1,16 @@
-"""The allowed labels and the shape of a test case, shared by the dataset and the graders."""
+"""The allowed labels and the shape of tickets and answers, shared by the dataset and the graders."""
 from typing import TypedDict
 
 CATEGORIES = ("billing", "technical", "account", "feature_request", "other")
 PRIORITIES = ("urgent", "high", "normal", "low")
+
+
+class TriageOutput(TypedDict):
+    """The JSON object the triage prompt must return."""
+
+    category: str
+    priority: str
+    reply: str
 
 
 class LabelledTicket(TypedDict):
