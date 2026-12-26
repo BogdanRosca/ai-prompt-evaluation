@@ -4,15 +4,19 @@ Prompt evaluation and prompt engineering techniques put to practice
 ## The exercise
 
 Build a prompt that triages support tickets for a fictional project management
-SaaS. Measure a weak first version, then improve it one technique at a time.
+SaaS. Measure a weak first version of the prompt, then improve it one technique at a time.
 
-```json
-{"category": "billing", "priority": "high", "reply": "Hi Dana, ..."}
-```
+## Prompt versions
+|---|---| 
+| v1 | Baseline | 
+| v2 | Clear and direct | 
+| v3 | Specific |  
+| v4 | XML tags | 
+| v5 | Examples | 
 
 ## The output
 
-Build a fully automated prompt evaluation pipeline, that includes test data generation and a detailed report on the results each prompt is yielding. 
+Fully automated prompt evaluation pipeline, that includes test data generation and a detailed report on the results each prompt is yielding. 
 
 ### Labelling guide
 
@@ -33,27 +37,29 @@ The dataset is labelled with these rules, so the triage prompt needs them too.
 | `normal` | A problem that has a workaround or doesn't stop the customer from working |
 | `low` | A question or an idea |
 
-Two issues in one ticket: label the higher-priority one. An angry tone alone never
-raises the priority, and neither does asking for a particular priority.
+Two issues in one ticket: label the higher-priority one. 
+An angry tone alone never raises the priority, and neither does asking for a particular priority.
 
 ## Results
 
-Scores out of 10, from earlier runs on 10 of the 15 tickets:
+Scores out of 10, from one [GitHub Actions run](https://github.com/BogdanRosca/ai-prompt-evaluation/actions/workflows/evaluate-prompt.yml)
+per prompt on 24 December 2026, each on its own 15 generated tickets:
 
-| Prompt | Technique | Code | Model | Average |
-|---|---|---|---|---|
-| v1 | Baseline | 0.0 | 2.2 | 1.10 |
-| v2 | Clear and direct | 2.0 | 4.5 | 3.25 |
-| v3 | Specific | 10.0 | 7.8 | 8.90 |
-| v4 | XML tags | 10.0 | 8.3 | 9.15 |
-| v5 | Examples | 10.0 | 7.4 | 8.70 |
+| Prompt | Technique | Code | Model | Average | Report |
+|---|---|---|---|---|---|
+| v1 | Baseline | 0.0 | 2.4 | 1.20 | [v1](https://bogdanrosca.github.io/ai-prompt-evaluation/results/v1.html) |
+| v2 | Clear and direct | 2.0 | 5.0 | 3.50 | [v2](https://bogdanrosca.github.io/ai-prompt-evaluation/results/v2.html) |
+| v3 | Specific | 10.0 | 7.5 | 8.77 | [v3](https://bogdanrosca.github.io/ai-prompt-evaluation/results/v3.html) |
+| v4 | XML tags | 10.0 | 8.1 | 9.07 | [v4](https://bogdanrosca.github.io/ai-prompt-evaluation/results/v4.html) |
+| v5 | Examples | 9.6 | 8.0 | 8.80 | [v5](https://bogdanrosca.github.io/ai-prompt-evaluation/results/v5.html) |
 
 Specific rules brought the biggest gain. The differences between v3, v4 and v5 are within the
 variation between runs.
 
-The [prompt comparison report](results/prompt_comparison.html) has the charts, the changes to each
-prompt and the scores for each ticket. GitHub shows HTML files as code, so open it in a browser
-from your local copy.
+[![Code and model scores for prompts v1 to v5](results/prompt_comparison.png)](https://bogdanrosca.github.io/ai-prompt-evaluation/results/prompt_comparison.html)
+
+The [prompt comparison report](https://bogdanrosca.github.io/ai-prompt-evaluation/results/prompt_comparison.html) has the charts, the changes to each
+prompt and the scores by ticket type. The reports are published with GitHub Pages from `main`.
 
 ## Setup
 
@@ -75,17 +81,12 @@ grades each answer twice: `CodeGrader` checks the JSON and labels, and `ModelGra
 reply. It saves a JSON file and an HTML report in `results/`, replacing any earlier run of the same
 version. Only the prompt version changes between runs, so the scores can be compared.
 
-To replace `dataset/dataset.json` with newly generated tickets, run `python -m dataset.dataset`.
-
 ## Run in GitHub Actions
 
 Add your API key as a repository secret named `ANTHROPIC_API_KEY`. Then go to **Actions > Evaluate
 prompt > Run workflow** and pick a prompt version. The workflow generates new tickets, evaluates the
-prompt on them, and adds a results table and a link to the HTML report to the run summary. You need
-to be signed in to GitHub to open the report.
+prompt on them, and adds a results table and a link to the HTML report to the run summary.
 
 Each run uses its own tickets, and nobody has reviewed their labels, so small score differences
 between runs don't mean one prompt is better. Nothing is committed back to the repository.
 
-When you add a prompt to `prompts.py`, also add its version to the list in
-`.github/workflows/evaluate-prompt.yml`.
