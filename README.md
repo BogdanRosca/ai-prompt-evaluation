@@ -83,7 +83,7 @@ To replace `dataset/dataset.json` with newly generated tickets, run `python -m d
 Add your API key as a repository secret named `ANTHROPIC_API_KEY`. Then go to **Actions > Evaluate
 prompt > Run workflow** and pick a prompt version. The workflow generates new tickets, evaluates the
 prompt on them, and adds a results table and a link to the HTML report to the run summary. You need
-to be signed in to GitHub to open the report.
+to be signed in to GitHub to open the report. The JSON results are uploaded to the run as well.
 
 Each run uses its own tickets, and nobody has reviewed their labels, so small score differences
 between runs don't mean one prompt is better. Nothing is committed back to the repository.

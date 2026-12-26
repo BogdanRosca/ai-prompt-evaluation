@@ -57,6 +57,15 @@ jobs:
           overwrite: true
           if-no-files-found: error
 
+      # The JSON also has the grader's strengths, which the HTML report leaves out
+      - name: Upload JSON results
+        uses: actions/upload-artifact@v7
+        with:
+          path: results/${{ inputs.version }}.json
+          archive: false
+          overwrite: true
+          if-no-files-found: error
+
       - name: Add results to the run summary
         run: python -m reports.markdown_summary --version "$VERSION" --report-url "$REPORT_URL" >> "$GITHUB_STEP_SUMMARY"
         env:
