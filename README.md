@@ -56,6 +56,8 @@ per prompt on 24 December 2026, each on its own 15 generated tickets:
 Specific rules brought the biggest gain. The differences between v3, v4 and v5 are within the
 variation between runs.
 
+[![Code and model scores for prompts v1 to v5](results/prompt_comparison.png)](https://bogdanrosca.github.io/ai-prompt-evaluation/results/prompt_comparison.html)
+
 The [prompt comparison report](https://bogdanrosca.github.io/ai-prompt-evaluation/results/prompt_comparison.html) has the charts, the changes to each
 prompt and the scores by ticket type. The reports are published with GitHub Pages from `main`.
 
