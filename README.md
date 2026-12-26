@@ -43,18 +43,17 @@ per prompt on 24 December 2026, each on its own 15 generated tickets:
 
 | Prompt | Technique | Code | Model | Average | Report |
 |---|---|---|---|---|---|
-| v1 | Baseline | 0.0 | 2.4 | 1.20 | [v1](results/v1.html) |
-| v2 | Clear and direct | 2.0 | 5.0 | 3.50 | [v2](results/v2.html) |
-| v3 | Specific | 10.0 | 7.5 | 8.77 | [v3](results/v3.html) |
-| v4 | XML tags | 10.0 | 8.1 | 9.07 | [v4](results/v4.html) |
-| v5 | Examples | 9.6 | 8.0 | 8.80 | [v5](results/v5.html) |
+| v1 | Baseline | 0.0 | 2.4 | 1.20 | [v1](https://bogdanrosca.github.io/ai-prompt-evaluation/results/v1.html) |
+| v2 | Clear and direct | 2.0 | 5.0 | 3.50 | [v2](https://bogdanrosca.github.io/ai-prompt-evaluation/results/v2.html) |
+| v3 | Specific | 10.0 | 7.5 | 8.77 | [v3](https://bogdanrosca.github.io/ai-prompt-evaluation/results/v3.html) |
+| v4 | XML tags | 10.0 | 8.1 | 9.07 | [v4](https://bogdanrosca.github.io/ai-prompt-evaluation/results/v4.html) |
+| v5 | Examples | 9.6 | 8.0 | 8.80 | [v5](https://bogdanrosca.github.io/ai-prompt-evaluation/results/v5.html) |
 
 Specific rules brought the biggest gain. The differences between v3, v4 and v5 are within the
 variation between runs.
 
-The [prompt comparison report](results/prompt_comparison.html) has the charts, the changes to each
-prompt and the scores by ticket type. GitHub shows HTML files as code, so open it in a browser
-from your local copy.
+The [prompt comparison report](https://bogdanrosca.github.io/ai-prompt-evaluation/results/prompt_comparison.html) has the charts, the changes to each
+prompt and the scores by ticket type. The reports are published with GitHub Pages from `main`.
 
 ## Setup
 
